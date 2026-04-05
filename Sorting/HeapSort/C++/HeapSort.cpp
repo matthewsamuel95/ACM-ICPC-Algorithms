@@ -46,12 +46,10 @@ class heap {
   void minheapify(int i, int limit) {
     int l = left(i);
     int r = right(i);
-    if (l >= limit || r >= limit)
-      return;
     int smallest = i;
-    if (harr[l] < harr[i])
+    if (l < limit && harr[l] < harr[i])
       smallest = l;
-    if (harr[r] < harr[smallest])
+    if (r < limit && harr[r] < harr[smallest])
       smallest = r;
     if (i != smallest) {
       swap( & harr[i], & harr[smallest]);
@@ -59,9 +57,16 @@ class heap {
     }
   }
 
+  void buildHeap() {
+    for (int i = (heap_size / 2) - 1; i >= 0; i--) {
+      minheapify(i, heap_size);
+    }
+  }
+
   void sort() {
+    buildHeap(); 
     int i;
-    for (i = 1; i < heap_size - 1; i++) {
+    for (i = 1; i < heap_size; i++) {
       swap( & harr[0], & harr[heap_size - i]);
       minheapify(0, heap_size - i);
     }
