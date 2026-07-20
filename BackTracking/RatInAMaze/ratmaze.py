@@ -27,7 +27,7 @@ def solveMaze(maze):
         returns false if no path is possible, otherwise return
         true and prints the path in the form of 1s. Please note
         that there may be more than one solutions, this function
-        prints one of the feasable solutions. """
+        prints one of the feasible solutions. """
 
     # Creating a 4 * 4 2-D list
     sol = [[0 for j in range(4)] for i in range(4)]
